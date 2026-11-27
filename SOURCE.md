@@ -1,6 +1,6 @@
 # FFmpeg / OCR source and build provenance
 
-`ocr.tar.xz` is a repack of the last full DSH termux-pure snapshot (Python 3.14 scientific stack + Termux native libs) plus PP-OCRv6 det/rec models. No model or Python package source was modified; `ppocr.py` only changed its model directory to `DSH_OCR_MODEL_DIR` with a payload-local fallback.
+`ocr-2026-11-27-r2.tar.xz` is the trimmed repack: Python 3.14 scientific stack + PP-OCRv6 det/rec models, with native libs selected by ELF `DT_NEEDED` closure against the shipped base snapshot. Only `_imaging` from Pillow is kept (JPEG/PNG/in-memory path); AVIF/WebP/FreeType/CMS/Tk optional extensions are excluded. No model or Python package source was modified; `ppocr.py` only changed its model directory to `DSH_OCR_MODEL_DIR` with a payload-local fallback. `ocr.tar.xz` is the earlier full-snapshot repack retained for clients pinned to its sha256.
 
 - PP-OCRv6 models: PaddleOCR (Apache-2.0), https://github.com/PaddlePaddle/PaddleOCR
 - onnxruntime: https://github.com/microsoft/onnxruntime (MIT)
